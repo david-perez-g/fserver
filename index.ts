@@ -1,9 +1,9 @@
 #!/usr/bin/env bun
-import { readdir } from "node:fs/promises";
+import { readdir, stat, chmod } from "node:fs/promises";
 import { join, resolve, relative, dirname } from "node:path";
-import { stat } from "node:fs/promises";
 import archiver from "archiver";
 import { startTunnel } from "untun";
+import { tmpdir } from "node:os";
 
 // 1. Determine Root Directory and Flags
 const args = Bun.argv.slice(2);
@@ -158,9 +158,33 @@ const server = Bun.serve({
 console.log(`🚀 Server listening on http://localhost:${server.port}`);
 
 if (shouldShare) {
-    startTunnel({ port: server.port }).then((tunnel) => {
-        if (tunnel) {
-             console.log(`🌍 Online: ${tunnel.url}`);
+    const start = async (retry = true) => {
+        try {
+            const tunnel = await startTunnel({ port: server.port });
+            if (tunnel) {
+                const url = await tunnel.getURL();
+                console.log(`🌍 Online: ${url}`);
+            }
+        } catch (error: any) {
+            if (retry && error.code === 'EACCES') {
+                console.warn("⚠️ Permission denied for cloudflared. Attempting to fix permissions...");
+                // Attempt to fix permissions in the untun temp dir
+                const untunDir = join(tmpdir(), "node-untun");
+                try {
+                     const files = await readdir(untunDir);
+                     for (const file of files) {
+                        if (file.startsWith("cloudflared")) {
+                            await chmod(join(untunDir, file), 0o755);
+                        }
+                     }
+                     console.log("✅ Permissions fixed. Retrying tunnel...");
+                     return start(false); // Retry once
+                } catch (fixErr) {
+                    console.error("❌ Failed to fix permissions:", fixErr);
+                }
+            }
+            console.error("❌ Failed to start tunnel:", error);
         }
-    });
+    };
+    start();
 }
