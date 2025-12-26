@@ -10,33 +10,18 @@ A simple, fast HTTP file server CLI built with Bun.
     -   `Bun.serve`: For the HTTP server.
     -   `Bun.file`: For efficient file reading and MIME type handling.
     -   `node:path` / `node:fs`: For file system traversal and path resolution.
+    -   `archiver`: For on-the-fly ZIP generation.
 
 ## Features
 
--   ⚡️ Powered by Bun for high performance.
--   📂 Directory listing (files and subfolders).
--   ⬇️ File serving/downloading.
--   🛡️ Path traversal protection (sandboxed to serving directory).
+-   ⚡️ **High Performance:** Powered by Bun.
+-   📂 **Directory Listing:** Browse files and subfolders with a clean UI.
+-   ⬇️ **File Downloading:** View files or download them directly with a dedicated button.
+-   📦 **Folder Zipping:** Download entire directories as ZIP files instantly.
+-   🛡️ **Secure:** Path traversal protection (sandboxed to serving directory).
+-   🖥️ **CLI Tool:** Zero-config usage from any directory.
 
 ## Usage
-
-### Development
-
-To start the development server:
-
-```bash
-bun run index.ts [path]
-```
-
-Examples:
-
-```bash
-# Serve current directory
-bun run index.ts
-
-# Serve specific directory
-bun run index.ts /home/user/Documents
-```
 
 ### Global Installation
 
@@ -56,4 +41,20 @@ fserver [path]
 
 *Note: Ensure your Bun bin directory (usually `~/.bun/bin`) is in your system's `$PATH`.*
 
-## Features
+### Development
+
+To start the development server:
+
+```bash
+bun run index.ts [path]
+```
+
+Examples:
+
+```bash
+# Serve current directory
+bun run index.ts
+
+# Serve specific directory
+bun run index.ts /home/user/Documents
+```

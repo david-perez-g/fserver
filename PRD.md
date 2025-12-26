@@ -1,12 +1,13 @@
 # Product Requirements Document (PRD): fserver
 
 ## 1. Overview
-`fserver` is a lightweight, command-line interface (CLI) tool designed to serve files from a local directory over HTTP. It provides a simple web interface for navigating directories and downloading files.
+`fserver` is a lightweight, command-line interface (CLI) tool designed to serve files from a local directory over HTTP. It provides a simple web interface for navigating directories, downloading individual files, and downloading entire directories as ZIP archives.
 
 ## 2. Goals
 -   Provide a quick way to share files over the local network or view them in a browser.
 -   Minimal setup: zero-config start.
 -   Fast and efficient file serving.
+-   Easy downloading of content (single files or bulk folders).
 
 ## 3. Functional Requirements
 
@@ -26,17 +27,27 @@
     -   Displays a list of files and directories in the specific subdirectory.
 -   **File Access (`/file.txt` or `/subdir/image.png`):**
     -   Initiates a download or displays the file content (browser default behavior) with correct MIME types.
+-   **Directory ZIP Download (`/subdir/?zip`):**
+    -   Generates and streams a ZIP archive of the requested directory.
 -   **Invalid Routes:**
     -   Returns a 404 Not Found response if the file or directory does not exist.
 
 ### 3.3 Directory Listing UI
--   The listing should distinguish between files and directories.
--   Clicking a directory name navigates to that directory.
--   Clicking a file name opens/downloads the file.
--   (Optional) "Go Back" or "Parent Directory" link.
+-   The listing should distinguish between files and directories using icons (📄 for files, 📁 for directories).
+-   **Navigation:** Clicking a directory name navigates to that directory.
+-   **File Actions:**
+    -   Click name: View/Open file.
+    -   Click ⬇️ button: Force download file.
+-   **Folder Actions:**
+    -   Click name: Enter folder.
+    -   Click 📦 button: Download folder as ZIP.
+-   **Header Actions:**
+    -   "Download Directory" button to download the current view as ZIP.
+-   **Layout:** Clean list with right-aligned download actions.
+-   "Parent Directory" link to navigate up.
 
 ## 4. Non-Functional Requirements
--   **Performance:** Efficient handling of file streams.
+-   **Performance:** Efficient handling of file streams and on-the-fly ZIP generation.
 -   **Security:** Restrict access to the specified root directory and its subdirectories (prevent path traversal attacks).
 -   **Portability:** Cross-platform support (Linux, macOS, Windows) via the chosen runtime.
 
