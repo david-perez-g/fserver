@@ -3,10 +3,19 @@ import { readdir } from "node:fs/promises";
 import { join, resolve, relative, dirname } from "node:path";
 import { stat } from "node:fs/promises";
 import archiver from "archiver";
+import { startTunnel } from "untun";
 
-// 1. Determine Root Directory
-// If a path is provided in argv, use it. Otherwise, use current working directory.
-const rawTargetDir = Bun.argv[2] || ".";
+// 1. Determine Root Directory and Flags
+const args = Bun.argv.slice(2);
+const shareIndex = args.indexOf("--share");
+let shouldShare = false;
+
+if (shareIndex !== -1) {
+    shouldShare = true;
+    args.splice(shareIndex, 1); // Remove flag from args
+}
+
+const rawTargetDir = args[0] || ".";
 const ROOT_DIR = resolve(process.cwd(), rawTargetDir);
 
 console.log(`📂 Serving files from: ${ROOT_DIR}`);
@@ -147,3 +156,11 @@ const server = Bun.serve({
 });
 
 console.log(`🚀 Server listening on http://localhost:${server.port}`);
+
+if (shouldShare) {
+    startTunnel({ port: server.port }).then((tunnel) => {
+        if (tunnel) {
+             console.log(`🌍 Online: ${tunnel.url}`);
+        }
+    });
+}

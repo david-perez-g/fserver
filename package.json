@@ -14,6 +14,7 @@
   },
   "dependencies": {
     "@types/archiver": "^7.0.0",
-    "archiver": "^7.0.1"
+    "archiver": "^7.0.1",
+    "untun": "^0.1.3"
   }
 }
