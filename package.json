@@ -5,6 +5,9 @@
   "bin": {
     "fserver": "./index.ts"
   },
+  "scripts": {
+    "build": "bun build --compile --minify --sourcemap ./index.ts --outfile fserver"
+  },
   "private": true,
   "devDependencies": {
     "@types/bun": "^1.3.5"

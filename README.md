@@ -22,26 +22,45 @@ A simple, fast HTTP file server CLI built with Bun.
 -   🌍 **Online Sharing:** Expose your local server to the internet with `--share`.
 -   🛡️ **Secure:** Path traversal protection (sandboxed to serving directory).
 -   🖥️ **CLI Tool:** Zero-config usage from any directory.
+-   📦 **Standalone Binary:** Can be compiled into a single executable with no dependencies.
 
 ## Usage
 
-### Global Installation
+### Global Installation (Source)
 
-To use `fserver` from any directory on your system, you can link it globally using Bun:
-
-1. Clone or navigate to the project directory.
-2. Run the link command:
-   ```bash
-   bun link
-   ```
-
-Now you can run the server anywhere:
+If you have Bun installed, you can link the project globally:
 
 ```bash
-fserver [path] [flags]
+git clone <repository-url>
+cd fserver
+bun install
+bun link
 ```
 
-*Note: Ensure your Bun bin directory (usually `~/.bun/bin`) is in your system's `$PATH`.*
+Now you can run:
+```bash
+fserver
+```
+
+### Distribution (Standalone Binary)
+
+You can compile `fserver` into a standalone executable that works without installing Bun or any dependencies.
+
+**1. Build the binary:**
+```bash
+bun run build
+```
+
+This will create an executable file named `fserver` in the project root.
+
+**2. Usage:**
+You can move this file anywhere on your system (e.g., `/usr/local/bin`) or share it with others.
+
+```bash
+./fserver
+# or
+./fserver --share
+```
 
 ### Examples
 
